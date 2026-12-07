@@ -149,6 +149,6 @@ The publications represent `r n_countries` primary institutional countries (@fig
 knitr::include_graphics("results/img/recent_map.png")
 ```
 
-These figures show a concentration of research in particular subject areas and institutions, alongside substantial variation in research-associated interventions. Because the dataset comprises the 101 most-recent publications rather than an evenly sampled historical series, these descriptive results should not be interpreted as changes in research practice over time.
+These findings reveal how recent *O. vulgaris* research is concentrated in particular scientific fields and institutional countries, while methodological approaches and research-associated invasiveness vary across research objectives. The limited explicit recognition of octopus agency raises further questions about which aspects of octopus life are represented in scientific research. This preliminary analysis forms part of a broader systematic review that will examine a larger body of publications to investigate how research priorities, methodological practices, invasiveness, and recognition of octopus agency and welfare have changed over time.
 
 # References
