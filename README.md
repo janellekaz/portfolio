@@ -1,11 +1,10 @@
 # A Study of the Study of Octopuses: Research Practices and an Adapted Framework for Assessing Invasiveness
 
-This project examines the 101 most recent *Octopus vulgaris* research articles identified through Web of Science on August 11, 2026. Using author-coded literature review data, it explores research objectives, methodological approaches, invasiveness, recognition of octopus agency, cognitive and welfare insights, and explicit ethics and welfare recognition. The project also maps the geographical distribution of the publications by primary institutional country.
+This project examines the 101 most recent *Octopus vulgaris* research articles (2023-2027) identified through Web of Science on August 11, 2026. Using author-coded literature review data, it explores research objectives, methodological approaches, invasiveness, recognition of octopus agency, cognitive and welfare insights, and explicit ethics and welfare recognition. The project also maps the geographical distribution of the publications by primary institutional country.
 
 ## Final report
 
 View the [final project report here](final_report.pdf) and the [code to produce it here](final_report.qmd).
-
 
 The final report presents four figures examining research categories, primary research methods, invasiveness classifications, and the geographical distribution of primary institutional affiliations. The figures are imported from previously exported PNG files in `results/img/`. The report also uses processed data to calculate descriptive statistics, including invasiveness and agency recognition counts. It is rendered from `final_report.qmd`, with citations managed through `references.bib`.
 
