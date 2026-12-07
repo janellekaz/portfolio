@@ -4,7 +4,8 @@ This project examines the 101 most recent *Octopus vulgaris* research articles i
 
 ## Final report
 
-[View the final project report](final_report.html) · [View the Quarto source](final_report.qmd)
+View the [final project report here](final_report.pdf) and the [code to produce it here](final_report.qmd).
+
 
 The final report presents four figures examining research categories, primary research methods, invasiveness classifications, and the geographical distribution of primary institutional affiliations. The figures are imported from previously exported PNG files in `results/img/`. The report also uses processed data to calculate descriptive statistics, including invasiveness and agency recognition counts. It is rendered from `final_report.qmd`, with citations managed through `references.bib`.
 

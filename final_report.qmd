@@ -66,9 +66,13 @@ leading_country <- country_counts |> slice(1)
 
 # Introduction
 
-The common octopus, *Octopus vulgaris*, has been a major subject of research on cephalopod biology, behavior, and physiology. Taxonomic revisions have also revealed that publications historically using this name may concern members of a closely related species complex [@amor2017]. Scientific knowledge about octopuses depends partly on the questions researchers ask and the methods they use. Examining those methods alongside research-associated intervention and the representation of animal agency provides a way to evaluate how scientific practices shape the available evidence.
 
-This report analyzes `r n_papers` recent publications from the *O. vulgaris* literature identified through Web of Science. It summarizes their research objectives, primary methods, invasiveness classifications, and recognition of octopus agency, then maps their primary institutional countries.
+The common octopus, *Octopus vulgaris*, became an important experimental model for investigating learning, memory, and neurophysiology during the twentieth century. Beginning in the late 1940s, researchers combined behavioral conditioning with surgical removal of brain lobes, targeted lesions, and disruption of neural connections to investigate the mechanisms underlying learning [@boycott1955; @wells1975]. These experiments contributed to scientific understanding of octopus neurobiology but also illustrate how the production of knowledge has historically depended on invasive interventions.
+
+Research on *O. vulgaris* has since expanded to encompass cognition, ecology, physiology, reproduction, aquaculture, and molecular biology. Taxonomic revisions have also revealed that publications historically attributed to *O. vulgaris* may concern several closely related species [@amor2017]. Alongside this expanding scientific knowledge, evidence of complex behavioral capacities and pain perception has prompted greater attention to cephalopod welfare and research ethics [@crook2021; @fiorito2015]. However, the methods used to investigate these capacities can themselves affect animal welfare and influence the behaviors and physiological processes being studied.
+
+Understanding octopus research therefore requires examining not only what scientists have discovered, but also how that knowledge was obtained. This report analyzes `r n_papers` recent publications identified through Web of Science, examining their primary research objectives, methodological approaches, research-associated invasiveness, and representation of octopus agency. By documenting these patterns alongside the geographical distribution of primary institutional affiliations, the analysis provides a descriptive overview of recent *O. vulgaris* research practices.
+
 
 # Objective(s)
 
@@ -78,7 +82,6 @@ The objective is to describe patterns in recent *O. vulgaris* research using a r
 2. How are studies distributed across research-associated invasiveness classifications, and how frequently is octopus agency explicitly recognized?
 3. Which countries are represented by the publications' primary institutional affiliations?
 
-These are descriptive questions about the selected literature, not tests of changes over time or estimates of octopus population characteristics.
 
 # Data sources
 
@@ -100,7 +103,7 @@ The `r n_papers` studies span `r n_domains` preliminary primary research categor
 
 ```{r}
 #| label: fig-domains
-#| fig-cap: "Research categories in the 101 most-recent Octopus vulgaris studies. Bar lengths show the number of publications in each category."
+#| fig-cap: "Research categories in the 101 most-recent *Octopus vulgaris* studies. Bar lengths show the number of publications in each category."
 #| out-width: "85%"
 
 knitr::include_graphics(
@@ -114,7 +117,7 @@ Research methods varied across scientific objectives (@fig-methods). The distrib
 
 ```{r}
 #| label: fig-methods
-#| fig-cap: "Primary research methods by research category in the 101 most-recent Octopus vulgaris studies. Stacked bars show the distribution of method types."
+#| fig-cap: "Primary research methods by research category in the 101 most-recent *Octopus vulgaris* studies. Stacked bars show the distribution of method types."
 #| out-width: "100%"
 
 knitr::include_graphics(
@@ -126,7 +129,7 @@ Invasiveness classifications also varied (@fig-invasive). Of the `r n_papers` st
 
 ```{r}
 #| label: fig-invasive
-#| fig-cap: "Invasiveness classifications across research categories in the 101 most-recent Octopus vulgaris studies. Stacked bars show classifications within each category; NA-PM denotes pre-existing post-mortem material."
+#| fig-cap: "Invasiveness classifications across research categories in the 101 most-recent *Octopus vulgaris* studies. Stacked bars show classifications within each category; PM denotes pre-existing post-mortem material."
 #| out-width: "100%"
 
 knitr::include_graphics(
