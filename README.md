@@ -80,8 +80,8 @@ research-associated harm.
   - `ethical_indicator`
   - `recognition`
 
-# Octopus vulgaris Literature Coding Info
 
+# Octopus vulgaris Literature Coding Info
 
 These 101 most recent studies (2023-2027) of Octopus vulgaris code for
 Primary Research Category, Presence of Cognitive/Welfare Insight, Agency,
