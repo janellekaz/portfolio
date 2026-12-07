@@ -195,7 +195,6 @@ recent_map
 
 browseURL("results/img/recent_map.png")
 
-## The final step --------------------------------------------------------------
 
 
 
@@ -203,4 +202,4 @@ browseURL("results/img/recent_map.png")
 
 
 
-#
+

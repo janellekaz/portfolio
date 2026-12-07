@@ -1,0 +1,149 @@
+---
+title: "A Study of the Study of Octopuses"
+subtitle: "Research Practices, Invasiveness, and Agency | EVR 628"
+author: "Janelle Kaz"
+format:
+  html:
+    toc: false
+    number-sections: false
+    embed-resources: true
+execute:
+  echo: false
+  warning: false
+  message: false
+bibliography: references.bib
+link-citations: true
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+library(readxl)
+library(knitr)
+
+# Reuse the processed files created by scripts/01_processing/data_processing.R.
+# Paths are relative to the repository root, where final_report.qmd belongs.
+vulgaris_clean <- readRDS("data/processed/recent_vulgaris_clean.rds") |>
+  mutate(
+    domain = as.character(domain),
+    method = as.character(method),
+    agency = as.character(agency),
+    invasiveness = as.character(invasiveness),
+    # Earlier data use NA-PM; newer coding uses PM for the same class.
+    invasiveness_display = if_else(invasiveness %in% c("NA-PM", "PM"),
+                                   "PM", invasiveness)
+  )
+
+vulgaris_long <- readRDS("data/processed/recent_vulgaris_ethical_long.rds")
+
+# The map uses a separate, manually coded institutional-country dataset.
+country_data <- read_excel("data/raw/Most_recent_country.xlsx") |>
+  mutate(Country = str_squish(Country))
+
+# Paper-level statistics for inline R expressions below.
+n_papers <- n_distinct(vulgaris_clean$paper_id)
+n_domains <- n_distinct(vulgaris_clean$domain)
+n_countries <- n_distinct(country_data$Country, na.rm = TRUE)
+n_ethical_rows <- nrow(vulgaris_long)
+n_agency_zero <- sum(vulgaris_clean$agency == "0", na.rm = TRUE)
+n_agency_three <- sum(vulgaris_clean$agency == "3", na.rm = TRUE)
+n_D <- sum(vulgaris_clean$invasiveness_display == "D", na.rm = TRUE)
+n_E <- sum(vulgaris_clean$invasiveness_display == "E", na.rm = TRUE)
+n_PM <- sum(vulgaris_clean$invasiveness_display == "PM", na.rm = TRUE)
+pct_D_E <- round(100 * (n_D + n_E) / n_papers, 1)
+
+domain_counts <- vulgaris_clean |>
+  count(domain, sort = TRUE)
+leading_domain <- domain_counts |> slice(1)
+
+country_counts <- country_data |>
+  filter(!is.na(Country), Country != "") |>
+  count(Country, sort = TRUE)
+leading_country <- country_counts |> slice(1)
+```
+
+# Introduction
+
+The common octopus, *Octopus vulgaris*, has been a major subject of research on cephalopod biology, behavior, and physiology. Taxonomic revisions have also revealed that publications historically using this name may concern members of a closely related species complex [@amor2017]. Scientific knowledge about octopuses depends partly on the questions researchers ask and the methods they use. Examining those methods alongside research-associated intervention and the representation of animal agency provides a way to evaluate how scientific practices shape the available evidence.
+
+This report analyzes `r n_papers` recent publications from the *O. vulgaris* literature identified through Web of Science. It summarizes their research objectives, primary methods, invasiveness classifications, and recognition of octopus agency, then maps their primary institutional countries.
+
+# Objective(s)
+
+The objective is to describe patterns in recent *O. vulgaris* research using a reproducible workflow for cleaning, summarizing, and visualizing manually coded publications. Specifically, this report asks:
+
+1. Which research categories are most frequently represented?
+2. How are studies distributed across research-associated invasiveness classifications, and how frequently is octopus agency explicitly recognized?
+3. Which countries are represented by the publications' primary institutional affiliations?
+
+These are descriptive questions about the selected literature, not tests of changes over time or estimates of octopus population characteristics.
+
+# Data sources
+
+Two author-generated Excel datasets were compiled from articles identified through the [Web of Science](https://www.webofscience.com/) [@clarivate]. The literature search was downloaded on August 11, 2026. The file `data/raw/coded_most_recent_vulgaris.xlsx` contains one row for each of `r n_papers` publications and six original coding variables: primary research category, presence of cognitive or welfare insight, agency score, explicit ethics or welfare recognition, primary method, and invasiveness classification. The separate file `data/raw/Most_recent_country.xlsx` records one primary institutional country per publication.
+
+The spatial figure also uses the 1:110 million-scale country boundaries from [Natural Earth](https://www.naturalearthdata.com/) [@naturalearth], accessed by the `rnaturalearth` R package rather than saved as a raw file in the repository. Institutional country indicates affiliation, not necessarily where animals were collected or experiments conducted. The results represent this selected set of publications, rather than every study ever published on the species complex.
+
+# Data processing
+
+The script `scripts/01_processing/data_processing.R` imports the literature-coding spreadsheet with `read_excel()`, standardizes column names using `clean_names()`, and renames the six analysis variables. It removes surplus whitespace with `str_squish()`, assigns each paper a unique `paper_id`, and converts the coding variables to factors. Agency is treated as an ordered categorical score from 0 to 3. The cleaned dataset is saved as `data/processed/recent_vulgaris_clean.rds`, with `r n_papers` rows and `r ncol(vulgaris_clean) - 1` original-plus-identifier variables. (The additional `invasiveness_display` column is created within this report solely for consistent plotting.)
+
+The same processing script uses `pivot_longer()` on the cognitive/welfare insight and explicit ethics/welfare recognition columns. Consequently, `data/processed/recent_vulgaris_ethical_long.rds` contains `r n_ethical_rows` rows, or two ethical-indicator records for each of the `r n_papers` distinct publications. The figures in the present report use the paper-level data so that each study is counted once. For the inline numerical summaries, NA-PM and PM are treated as the same classification, indicating pre-existing post-mortem material rather than a position on the ordered invasiveness scale. The figures retain the classification labels used when the original images were generated.
+
+The spatial workflow in `scripts/03_content/spatial_data_visualization.R` reads the country spreadsheet, standardizes country labels, counts publications per country, and joins those counts to Natural Earth boundaries with `sf`. It maps publication counts using the World Equidistant Cylindrical projection (EPSG:4087), exporting `results/img/recent_map.png`. The figures below use relative paths from the repository root; no manual changes to file locations are necessary.
+
+# Main findings
+
+The `r n_papers` studies span `r n_domains` preliminary primary research categories. The largest category is `r leading_domain$domain`, with `r leading_domain$n` papers (@fig-domains). This distribution indicates the areas receiving the most attention within the selected recent-publication sample; it does not establish the relative importance of those areas to octopus welfare or conservation.
+
+```{r}
+#| label: fig-domains
+#| fig-cap: "Research categories in the 101 most-recent Octopus vulgaris studies. Bar lengths show the number of publications in each category."
+#| out-width: "85%"
+
+knitr::include_graphics(
+  "results/img/research_categories_number_papers.png"
+)
+```
+
+
+Research methods varied across scientific objectives (@fig-methods). The distribution of methods illustrates how research questions influence study design, with different categories relying on post-mortem tissue analysis, captive rearing, behavioral experimentation, or field observation. These methodological differences are relevant because they determine both the kinds of evidence generated and the interventions imposed on octopuses.
+
+
+```{r}
+#| label: fig-methods
+#| fig-cap: "Primary research methods by research category in the 101 most-recent Octopus vulgaris studies. Stacked bars show the distribution of method types."
+#| out-width: "100%"
+
+knitr::include_graphics(
+  "results/img/research_methods_by_domain.png"
+)
+```
+
+Invasiveness classifications also varied (@fig-invasive). Of the `r n_papers` studies, `r n_D` received an invasiveness classification of D and `r n_E` received E, together representing `r pct_D_E`% of the sample. A separate `r n_PM` studies used previously deceased specimens classified as PM. These classifications describe the coded interventions and specimen provenance; they are not direct measurements of pain or distress. Agency Score 0 was assigned to `r n_agency_zero` publications, while `r n_agency_three` received Agency Score 3, indicating explicit recognition of learning, decision-making, problem-solving, or individual behavioral variation.
+
+```{r}
+#| label: fig-invasive
+#| fig-cap: "Invasiveness classifications across research categories in the 101 most-recent Octopus vulgaris studies. Stacked bars show classifications within each category; NA-PM denotes pre-existing post-mortem material."
+#| out-width: "100%"
+
+knitr::include_graphics(
+  "results/img/invasiveness_by_research_domain.png"
+)
+```
+
+The publications represent `r n_countries` primary institutional countries (@fig-map). `r leading_country$Country` accounts for the largest number of publications (`r leading_country$n`). The map therefore describes where the authors' primary institutions are located, not the geographical distribution of octopus populations or fieldwork sites.
+
+```{r}
+#| label: fig-map
+#| fig-cap: "Primary institutional countries represented in the 101 most-recent *Octopus vulgaris* studies. Darker shading indicates more publications attributed to a country. Publication counts are joined to Natural Earth country boundaries; locations represent institutional affiliations, not study sites."
+#| out-width: "100%"
+
+knitr::include_graphics("results/img/recent_map.png")
+```
+
+These figures show a concentration of research in particular subject areas and institutions, alongside substantial variation in research-associated interventions. Because the dataset comprises the 101 most-recent publications rather than an evenly sampled historical series, these descriptive results should not be interpreted as changes in research practice over time.
+
+# References

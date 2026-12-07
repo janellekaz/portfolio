@@ -33,32 +33,46 @@ vulgaris_long <- read_rds("data/processed/recent_vulgaris_ethical_long.rds")
 
 fig1 <- vulgaris_clean |>
   count(domain, sort = TRUE) |>
-  ggplot(aes( x = reorder(domain, n),
-              y = n)) +
+  ggplot(aes(x = reorder(domain, n), y = n)) +
   geom_col(fill = "cadetblue") +
   geom_text(aes(label = n), hjust = -0.3, size = 3.5) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.08))) +
   coord_flip() +
-  labs(title = "Research Categories in Most Recent Octopus vulgaris Studies",
-       x = "Research Domain",
-       y = "Number of Papers",
-       caption = "Source: Author-coded literature review of 101 most recent Octopus vulgaris research papers from Web of Science") +
+labs(
+  title = expression(
+    "Number of studies by research category in recent " *
+      italic("Octopus vulgaris") * " research"
+  ),
+  x = "Research Domain",
+  y = "Number of Studies",
+  caption = expression(
+    "Source: Author-coded literature review of 101 most recent " *
+      italic("Octopus vulgaris") * " studies (2023-2027), Web of Science."
+  )
+) +
   theme_minimal() +
-  theme(plot.title.position = "panel",
-        plot.title = element_text(size = 13,
-                                  face = "bold",
-                                  hjust = 0),
-        plot.caption.position = "panel",
-        plot.caption = element_text(size = 9,
-                                    color = "gray40",
-                                    hjust = 0))
+  theme(
+    plot.title.position = "panel",
+    plot.title = element_text(
+      size = 13,
+      face = "bold",
+      hjust = 0
+    ),
+    plot.caption.position = "panel",
+    plot.caption = element_text(
+      size = 9,
+      color = "gray40",
+      hjust = 0
+    ),
+    plot.margin = margin(10, 20, 10, 10)
+  )
 
 fig1
 
 # Export ################################################################
 ggsave(filename = "results/img/research_categories_number_papers.png",
        plot = fig1,
-       width = 8,
+       width = 10,
        height = 10)
 
 
@@ -68,8 +82,11 @@ ggsave(filename = "results/img/research_categories_number_papers.png",
 ## research categories/domains?
 
 fig2 <- vulgaris_clean |>
-  mutate(invasiveness = factor(invasiveness,
-                levels = c("0", "A", "B", "C", "D", "E", "NA-PM"))) |>
+mutate(invasiveness = factor(
+  if_else(as.character(invasiveness) == "NA-PM",
+          "PM", as.character(invasiveness)),
+  levels = c("0", "A", "B", "C", "D", "E", "PM")
+)) |>
   ggplot(aes(x = reorder(domain, domain,
                          function(x) -length(x)), fill = invasiveness)) +
   geom_bar(position = position_stack(reverse = TRUE)) +
@@ -79,13 +96,18 @@ fig2 <- vulgaris_clean |>
                               "C" = "sienna1",
                               "D" = "orangered2",
                               "E" = "red3",
-                              "NA-PM" = "gray30")) +
+                              "PM" = "gray30")) +
   coord_flip() +
-  labs(title = "Invasiveness Across Octopus vulgaris Research Domains",
-       x = "Research Domain",
-       y = "Number of Studies",
-       fill = "Invasiveness",
-       caption = "Source: Author-coded data from 101 recent Octopus vulgaris studies retrieved from Web of Science.") +
+labs(title = expression(
+      "Invasiveness across " *
+        italic("Octopus vulgaris") * " research domains"
+    ),
+    x = "Research Domain",
+    y = "Number of Studies",
+    fill = "Invasiveness",
+    caption = expression(
+      "Source: Author-coded data from 101 recent " *
+        italic("Octopus vulgaris") * " studies (2023-2027), Web of Science.")) +
   theme_minimal() +
   theme(plot.title = element_text(size = 13,
                               face = "bold",
@@ -134,11 +156,16 @@ fig3 <- vulgaris_clean |>
       "Captive Laboratory Husbandry" = "Captive Husbandry",
       "Comparative Anatomy & Evolution" = "Anatomy & Evolution",
       "Aquaculture & Commercial Rearing" = "Aquaculture & Rearing")) +
-  labs(title = "Methods Across Octopus vulgaris Research Domains",
-    x = "Research Domain",
-    y = "Number of Studies",
-    fill = "Method Type",
-    caption = "Source: Author-coded data from 101 most recent Octopus vulgaris studies retrieved from Web of Science") +
+labs(
+  title = expression(
+    "Methods across " *
+      italic("Octopus vulgaris") * " research domains"),
+  x = "Research Domain",
+  y = "Number of Studies",
+  fill = "Method Type",
+  caption = expression(
+    "Source: Author-coded data from 101 recent " *
+      italic("Octopus vulgaris") * " studies, Web of Science.")) +
   theme_minimal() +
   theme(plot.title = element_text(size = 13,
                               face = "bold"),
@@ -175,11 +202,16 @@ fig4 <- vulgaris_long |>
                                "Incidental" = "goldenrod")) +
   scale_x_discrete(labels = c(pcwi = "Cognitive/Welfare Insight",
                               statement = "Explicit Ethical Recognition")) +
-  labs(title = "Cognitive Insights and Ethical Recognition in Recent Octopus vulgaris Research",
-       x = "Ethical Indicator",
-       y = "Number of Papers",
-       fill = "Recognition",
-       caption = "Source: Author-coded ethical recognition indicators for 101 recent Octopus vulgaris papers from the Web of Science") +
+labs(
+  title = expression(
+    "Cognitive insights and ethical recognition in recent " *
+      italic("Octopus vulgaris") * " research"),
+  x = "Ethical Indicator",
+  y = "Number of Papers",
+  fill = "Recognition",
+  caption = expression(
+    "Source: Author-coded ethical indicators for 101 recent " *
+      italic("Octopus vulgaris") * " studies, Web of Science.")) +
   theme_bw() +
   theme(plot.title = element_text(size = 13,
                                   face = "bold"),
@@ -207,10 +239,14 @@ ggsave(filename = "results/img/cognitive_insights_vs_ethical_recognition.png",
 fig5 <- vulgaris_clean |>
   ggplot(aes(x = agency)) +
   geom_bar(fill = "cadetblue") +
-  labs(title = "Recognition of Octopus Agency in Recent Research",
-       x = "Agency Recognition Score",
-       y = "Number of Papers",
-           caption = "Source: Author-coded agency recognition scores for the 101 most recent studies of Octopus vulgaris retrieved from Web of Science.") +
+labs(title = expression(
+    "Recognition of agency in recent " *
+      italic("Octopus vulgaris") * " research"),
+  x = "Agency Recognition Score",
+  y = "Number of Papers",
+  caption = expression(
+    "Source: Author-coded agency scores for 101 recent " *
+      italic("Octopus vulgaris") * " studies, Web of Science.")) +
   theme_bw() +
   theme(plot.title = element_text(size = 13,
                                   face = "bold"),
