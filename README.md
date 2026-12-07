@@ -33,6 +33,7 @@ The final report presents four figures examining research categories, primary re
 
 - `README.md`: Documents the project, data sources, repository contents, relationships between files, and coding framework.
 - `final_report.qmd`: Quarto source for the final report. Reads the processed RDS files and institutional-country spreadsheet, calculates descriptive statistics using inline R code, and incorporates four previously exported figures from `results/img/`.
+- `final_report.pdf`: Rendered PDF version of the final report, generated from `final_report.qmd`. Includes the research findings, figures, and references in a format that can be viewed directly on GitHub.
 - `final_report.html`: Rendered HTML version of the final report, generated from `final_report.qmd` and linked above.
 - `references.bib`: Bibliography used by the Quarto report to format citations and its References section.
 - `data/`: Contains the raw author-coded literature data and processed datasets.
@@ -87,7 +88,7 @@ In the long-format dataset, `pcwi` and `statement` are replaced by `ethical_indi
 
 ## Coding framework
 
-The definitions below document the coding framework used in this version of the repository, including the original 11 research categories, nine primary method types, and NA-PM classification.
+The definitions below document the coding framework used in this version of the repository, including the original 11 research categories, nine primary method types, and NA-PM (PM) classification.
 
 ### Primary Research Category
 
@@ -166,7 +167,7 @@ No living or dead animal specimen was directly used in the study. Includes liter
 
 Uses whole animals, body parts, tissues, or other biological material from animals that were already deceased and whose capture or death occurred independently of the research. The study did not cause, commission, request, or otherwise induce the capture or killing of the animals.
 Examples include specimens obtained from existing commercial seafood supply chains, retail markets, routine fishery landings, strandings, museum collections, or previously archived tissues, provided that the animals were not collected or killed specifically at the researchers' request.
-NA-PM is not positioned on the ordinal invasiveness scale because the animal was already deceased before its involvement in the study. It therefore indicates the absence of research-attributable live-animal intervention rather than a particular degree of invasiveness.
+Post-Mortem is not positioned on the ordinal invasiveness scale because the animal was already deceased before its involvement in the study. It therefore indicates the absence of research-attributable live-animal intervention rather than a particular degree of invasiveness.
 
 **A — Non-Contact In Situ**
 
